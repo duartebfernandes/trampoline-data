@@ -1,0 +1,38 @@
+#This is the configuration file where the variables and generic information is defined. This way, the asset bundle can deploy the same code base two distinct environments
+bundle:
+  name: trampoline_data_project
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Data Catalog for deployment
+  bronze_schema:
+    default: bronze_layer
+
+  silver_schema:
+    default: silver_layer
+
+  gold_schema:
+    default: gold_layer
+
+targets:
+  dev:
+    default: true
+    mode: development
+
+    workspace:
+      host: https://dbc-27bbc194-db1e.cloud.databricks.com/
+
+    variables:
+      catalog: trampoline_data_dev
+
+  prd:
+    mode: production
+
+    workspace:
+      host: https://dbc-27bbc194-db1e.cloud.databricks.com/
+
+    variables:
+      catalog: trampoline_data_prd
