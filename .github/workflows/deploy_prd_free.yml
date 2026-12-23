@@ -1,0 +1,45 @@
+#File to deploy the github code branch to databricks PRD environment
+name: Deploy Databricks PRD - FREE with PAT (token)
+
+on:
+  #When some commit is pushed to main, the deployment is going to be automatically triggered
+  push:
+    branches:
+      - main
+
+  #Indicates that it is possible to start the workflow from github to Databricks whenever it is required
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  #Generates ubuntu virtual machine to execute pipelines
+  deploy:
+    name: Deploy to Databricks PRD
+    runs-on: ubuntu-latest
+
+    environment: production
+
+    steps:
+      #Does a pull of the code on the repository to the Virtual Machine
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      #Installs and configures the Databricks CLI on the Github Runner
+      - name: Setup Databricks CLI
+        uses: databricks/setup-cli@main
+
+      #Validates the bundle - "vars" is the defined way to fetch and select git environment variables
+      - name: Validate bundle
+        run: databricks bundle validate -t prd
+        env:
+          DATABRICKS_HOST: ${{secrets.DATABRICKS_HOST}}
+          DATABRICKS_TOKEN: ${{secrets.DATABRICKS_TOKEN}}
+
+      #Depolys the bundle to Databricks
+      - name: Deploy bundle
+        run: databricks bundle deploy -t prd
+        env:
+          DATABRICKS_HOST: ${{secrets.DATABRICKS_HOST}}
+          DATABRICKS_TOKEN: ${{secrets.DATABRICKS_TOKEN}}
