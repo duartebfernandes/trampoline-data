@@ -1,5 +1,5 @@
 #File to deploy the github code branch to databricks DEV environment
-name: Deploy Databricks DEV
+name: Deploy Databricks DEV - FREE with PAT (token)
 
 on:
   #When some commit is pushed to main, the deployment is going to be automatically triggered
@@ -12,7 +12,6 @@ on:
 
 permissions:
   contents: read
-  id-token: write
 
 jobs:
   #Generates ubuntu virtual machine to execute pipelines
@@ -33,14 +32,12 @@ jobs:
       - name: Validate bundle
         run: databricks bundle validate -t dev
         env:
-          DATABRICKS_HOST: ${{vars.DATABRICKS_HOST}}
-          DATABRICKS_CLIENT_ID: ${{vars.DATABRICKS_CLIENT_ID}}
-          DATABRICKS_AUTH_TYPE: github-oidc
+          DATABRICKS_HOST: ${{secrets.DATABRICKS_HOST}}
+          DATABRICKS_TOKEN: ${{secrets.DATABRICKS_TOKEN}}
 
       #Depolys the bundle to Databricks
       - name: Deploy bundle
         run: databricks bundle deploy -t dev
         env:
-          DATABRICKS_HOST: ${{vars.DATABRICKS_HOST}}
-          DATABRICKS_CLIENT_ID: ${{vars.DATABRICKS_CLIENT_ID}}
-          DATABRICKS_AUTH_TYPE: github-oidc
+          DATABRICKS_HOST: ${{secrets.DATABRICKS_HOST}}
+          DATABRICKS_TOKEN: ${{secrets.DATABRICKS_TOKEN}}
