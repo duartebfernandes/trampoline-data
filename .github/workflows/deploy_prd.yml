@@ -25,7 +25,7 @@ jobs:
     steps:
       #Does a pull of the code on the repository to the Virtual Machine
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       #Installs and configures the Databricks CLI on the Github Runner
       - name: Setup Databricks CLI
