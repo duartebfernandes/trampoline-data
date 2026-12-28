@@ -1,47 +1,29 @@
 
 resources:
   jobs:
-    fig_file_crawler:
-      name: FIG File Crawler
+    fig_crawler_job:
+      name: fig_crawler_job
+
+      # Serverless environment for the extraction task
+      environments:
+        - environment_key: playwright_env
+          spec:
+            environment_version: "4"
+            dependencies:
+              - "-r /Workspace/${workspace.file_path}/requirements.txt"
 
       tasks:
 
-        - task_key: discover_competition_assets
-          spark_python_task:
-            python_file: ../src/crawler/discover_competition_assets.py
+        #TASK 1: Extract competition information and download PDFs
+        - task_key: extract_competition_data
 
-          job_cluster_key: crawler_cluster
+          notebook_task:
+            notebook_path: ../notebooks/job_figfile_crawler.py
+            base_parameters:
+              operation: "extract_competitions_info"
+              fig_url: "${var.fig_url}"
+              staging_root: "${var.staging_root}"
+              run_id: "{{job.run_id}}"
 
-        - task_key: extract_competition_information
-          depends_on:
-            - task_key: discover_competition_assets
+          timeout_seconds: 3600
 
-          spark_python_task:
-            python_file: ../src/crawler/extract_competition_information.py
-
-          job_cluster_key: crawler_cluster
-
-        - task_key: insert_data
-          depends_on:
-            - task_key: extract_competition_information
-
-          spark_python_task:
-            python_file: ../src/crawler/insert_data.py
-
-          job_cluster_key: crawler_cluster
-
-        - task_key: send_files_to_volume
-          depends_on:
-            - task_key: extract_competition_information
-
-          spark_python_task:
-            python_file: ../src/crawler/send_files_to_volume.py
-
-          job_cluster_key: crawler_cluster
-
-      job_clusters:
-        - job_cluster_key: crawler_cluster
-          new_cluster:
-            spark_version: "YOUR_RUNTIME_VERSION"
-            node_type_id: "YOUR_NODE_TYPE"
-            num_workers: 0

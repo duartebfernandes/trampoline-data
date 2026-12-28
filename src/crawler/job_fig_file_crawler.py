@@ -3,7 +3,7 @@ from src.utils.general_utils import save_dict_json
 
 import json
 
-# Job parameters
+#Job parameters
 dbutils.widgets.text("fig_url", "")
 dbutils.widgets.text("volume_path", "")
 dbutils.widgets.text("staging_root", "")
@@ -14,7 +14,7 @@ competition_volume_path = dbutils.widgets.get("volume_path")
 staging_root = dbutils.widgets.get("staging_root")
 run_id = dbutils.widgets.get("run_id")
 
-# Unique directory for this job execution
+#Unique directory for this job execution
 run_path = f"{staging_root}/{run_id}"
 
 senior_competitions_path = f"{run_path}/senior_competitions.json"
