@@ -18,7 +18,7 @@ resources:
         - task_key: extract_competition_data
 
           notebook_task:
-            notebook_path: ../notebooks/job_figfile_crawler.py
+            notebook_path: ../notebooks/job_fig_file_crawler.py
             base_parameters:
               operation: "extract_competitions_info"
               fig_url: "${var.fig_url}"
