@@ -1,8 +1,4 @@
 # Databricks notebook source
-# COMMAND ----------
-from src.crawler.fig_crawler import FIGCrawler
-from src.utils.general_utils import save_dict_json
-
 from pathlib import Path
 import json
 import sys
@@ -16,6 +12,8 @@ project_root = Path.cwd().parents[1]
 sys.path.insert(0, str(project_root))
 
 # COMMAND ----------
+from src.crawler.fig_crawler import FIGCrawler
+from src.utils.general_utils import save_dict_json
 
 #Job parameters
 dbutils.widgets.text("fig_url", "")
