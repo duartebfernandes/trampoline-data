@@ -1,10 +1,19 @@
 # Databricks notebook source
 # COMMAND ----------
-
 from src.crawler.fig_crawler import FIGCrawler
 from src.utils.general_utils import save_dict_json
 
+from pathlib import Path
 import json
+import sys
+
+# COMMAND ----------
+
+#Go from src/crawler to the project root
+project_root = Path.cwd().parents[1]
+
+#Add the project root to Python's import path
+sys.path.insert(0, str(project_root))
 
 # COMMAND ----------
 
