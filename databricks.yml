@@ -8,6 +8,7 @@ include:
 variables:
   catalog:
     description: Data Catalog for deployment
+  
   bronze_schema:
     default: bronze_layer
 
@@ -16,6 +17,15 @@ variables:
 
   gold_schema:
     default: gold_layer
+
+  volume_path:
+    description: "Unity Catalog Volume path"
+
+  staging_root:
+    description: "Temporary staging directory for crawler outputs"
+
+  fig_url:
+    default: "https://www.gymnastics.sport/site/events/searchresults.php"
 
 targets:
   dev:
@@ -27,6 +37,8 @@ targets:
 
     variables:
       catalog: trampoline_data_dev
+      volume_path: "/Volumes/trampoline_data_dev/bronze_layer/competition_files"
+      staging_root: "/Volumes/trampoline_data_dev/bronze_layer/competition_files/temp"
 
   prd:
     mode: production
@@ -36,3 +48,5 @@ targets:
 
     variables:
       catalog: trampoline_data_prd
+      volume_path: "/Volumes/trampoline_data_prd/bronze_layer/competition_files"
+      staging_root: "/Volumes/trampoline_data_dev/bronze_layer/competition_files/temp"
