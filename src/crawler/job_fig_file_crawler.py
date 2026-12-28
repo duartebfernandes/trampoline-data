@@ -1,7 +1,12 @@
+# Databricks notebook source
+# COMMAND ----------
+
 from src.crawler.fig_crawler import FIGCrawler
 from src.utils.general_utils import save_dict_json
 
 import json
+
+# COMMAND ----------
 
 #Job parameters
 dbutils.widgets.text("fig_url", "")
@@ -20,6 +25,7 @@ run_path = f"{staging_root}/{run_id}"
 senior_competitions_path = f"{run_path}/senior_competitions.json"
 pdf_staging_path = f"{run_path}/pdfs"
 
+# COMMAND ----------
 
 def extract_competitions_info(fig_url):
     crawler = FIGCrawler()
