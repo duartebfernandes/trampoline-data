@@ -1,4 +1,4 @@
-from utils.crawler_utils import CrawlerUtils
+from src.utils.crawler_utils import CrawlerUtils
 
 from playwright.sync_api import Locator
 from pathlib import Path
