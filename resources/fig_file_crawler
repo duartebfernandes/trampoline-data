@@ -16,7 +16,7 @@ resources:
 
         #TASK 1: Extract competition information and download PDFs
         - task_key: extract_competition_data
-        - environment_key: playwright_env
+          environment_key: playwright_env
 
           notebook_task:
             notebook_path: ../crawler/job_fig_file_crawler.py
