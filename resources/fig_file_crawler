@@ -1,0 +1,29 @@
+
+resources:
+  jobs:
+    fig_crawler_job:
+      name: fig_crawler_job
+
+      # Serverless environment for the extraction task
+      environments:
+        - environment_key: playwright_env
+          spec:
+            environment_version: "4"
+            dependencies:
+              - "-r /Workspace/${workspace.file_path}/requirements.txt"
+
+      tasks:
+
+        #TASK 1: Extract competition information and download PDFs
+        - task_key: extract_competition_data
+
+          notebook_task:
+            notebook_path: ../notebooks/job_figfile_crawler.py
+            base_parameters:
+              operation: "extract_competitions_info"
+              fig_url: "${var.fig_url}"
+              staging_root: "${var.staging_root}"
+              run_id: "{{job.run_id}}"
+
+          timeout_seconds: 3600
+
