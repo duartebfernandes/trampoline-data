@@ -19,7 +19,7 @@ resources:
           environment_key: playwright_env
 
           notebook_task:
-            notebook_path: ../crawler/job_fig_file_crawler.py
+            notebook_path: ../src/crawler/job_fig_file_crawler.py
             base_parameters:
               operation: "extract_competitions_info"
               fig_url: "${var.fig_url}"
