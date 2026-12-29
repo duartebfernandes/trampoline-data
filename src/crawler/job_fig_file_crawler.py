@@ -3,6 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import json
 import sys
+import subprocess
 
 # COMMAND ----------
 
@@ -61,6 +62,8 @@ def extract_competitions_info(fig_url):
 
 
 def main():
+  subprocess.run([sys.executable,"-m", "playwright", "install", "chromium"], check=True)
+  
   with ThreadPoolExecutor(max_workers=1) as executor:
     future = executor.submit(extract_competitions_info, fig_url)
     future.result()
