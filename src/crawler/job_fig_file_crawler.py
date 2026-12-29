@@ -19,12 +19,12 @@ from src.utils.general_utils import save_dict_json
 
 #Job parameters
 dbutils.widgets.text("fig_url", "")
-dbutils.widgets.text("volume_path", "")
+dbutils.widgets.text("competition_files_volume_path", "")
 dbutils.widgets.text("staging_root", "")
 dbutils.widgets.text("run_id", "")
 
 fig_url = dbutils.widgets.get("fig_url")
-competition_volume_path = dbutils.widgets.get("volume_path")
+competition_volume_path = dbutils.widgets.get("competition_files_volume_path")
 staging_root = dbutils.widgets.get("staging_root")
 run_id = dbutils.widgets.get("run_id")
 
