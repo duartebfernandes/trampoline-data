@@ -51,7 +51,7 @@ class FIGCrawler():
     for i in range(dropdowns.count()):
       dropdown = dropdowns.nth(i)
 
-      options = self.crawler_utils.search_locator(dropdown, "option").all_text_contents()
+      options = dropdown.locator("option").all_text_contents()
 
       matching_options = [option.strip() for option in options if "trampoline" in option.lower() and "tumbling" in option.lower()]
 
@@ -171,16 +171,21 @@ class FIGCrawler():
         competition_links_seniors[competition_id]["date_start"] = dates[0].strip() if dates else None
         competition_links_seniors[competition_id]["date_end"] = dates[1].strip() if dates else None
 
+        #close competition page
+        self.crawler_utils.close_page()
+
         #Save files in a temporary folder
         filename = re.sub(r'[\\/*?:"<>|]', "_", comp_name).strip() + f'_{competition_id}.pdf'
         file_path = download_dir / filename
         
-        download = self.crawler_utils.download_file(competition_links_seniors[competition_id]['assert_url'])
-        download.save_as(file_path)
-
+        self.crawler_utils.download_file(competition_links_seniors[competition_id]['assert_url'], file_path)
+        
         competition_links_seniors[competition_id]['filename'] = filename
 
         print(f"Downloaded: {file_path}")
+      else:
+        #close competition page
+        self.crawler_utils.close_page()
 
     return competition_links_seniors
 
