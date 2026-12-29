@@ -28,7 +28,7 @@ resources:
 
             init_scripts:
               - volumes:
-                destination: "${var.technical_dependencies_volume_path}/init_scripts/install_playwright_deps.sh"
+                destination: "${var.technical_dependencies_volume_path}/install_playwright_deps.sh"
       
       tasks:
         #TASK 1: Extract competition information and download PDFs
