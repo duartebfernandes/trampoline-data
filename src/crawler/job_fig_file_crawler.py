@@ -1,4 +1,5 @@
 # Databricks notebook source
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import json
 import sys
@@ -58,5 +59,12 @@ def extract_competitions_info(fig_url):
     finally:
         crawler.crawler_utils.close_browser()
 
+
+def main():
+  with ThreadPoolExecutor(max_workers=1) as executor:
+    future = executor.submit(extract_competitions_info, fig_url)
+    future.result()
+
+
 if __name__ == "__main__":
-  extract_competitions_info(fig_url)
+    main()
