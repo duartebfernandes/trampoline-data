@@ -22,9 +22,10 @@ class CrawlerUtils():
   def create_new_page(self) -> None:
     self.page = self.browser.new_page()
 
-  def open_web_page(self, url: str) -> None:
-    self.create_new_page()
-    self.page.goto(url, wait_until="networkidle")
+  def open_web_page(self, url: str, option='networkidle', create_new=True) -> None:
+    if create_new:
+      self.create_new_page()
+    self.page.goto(url, wait_until=option)
 
   def click_filter(self) -> None:
     self.page.get_by_role("button", name="Filter").click()
@@ -38,15 +39,28 @@ class CrawlerUtils():
   def search_locator(self, html_str: str) -> Locator:
     return self.page.locator(html_str)
 
-  def download_file(self, url: str) -> Download:
-    with self.page.expect_download(timeout=30000) as download_info:
-      try:
-        self.open_web_page(url, wait_until="networkidle")
-      except Exception as e:
-        if "Download is starting" not in str(e):
-          raise
+  def download_file(self, url: str, file_path: str) -> None:
+    self.create_new_page()
 
-    return download_info.value
+    try:
+      with self.page.expect_download(timeout=30000) as download_info:
+        try:
+          self.open_web_page(url, 'commit', False)
+
+        except Exception as e:
+          if "Download is starting" not in str(e):
+            raise
+
+      download = download_info.value
+      download.save_as(file_path)
+
+      print(f"Download saved: {file_path}")
+
+    finally:
+      self.close_page()
+  
+  def close_page(self):
+    self.page.close()
   
   def close_browser(self):
     self.browser.close()
