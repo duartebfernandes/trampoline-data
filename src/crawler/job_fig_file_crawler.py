@@ -61,9 +61,9 @@ def extract_competitions_info(fig_url):
 
 
 def main():
-    with ThreadPoolExecutor(max_workers=1) as executor:
-        future = executor.submit(extract_competitions_info, fig_url)
-        future.result()
+  with ThreadPoolExecutor(max_workers=1) as executor:
+    future = executor.submit(extract_competitions_info, fig_url)
+    future.result()
 
 
 if __name__ == "__main__":
