@@ -58,3 +58,5 @@ def extract_competitions_info(fig_url):
     finally:
         crawler.crawler_utils.close_browser()
 
+if __name__ == "__main__":
+  extract_competitions_info()
