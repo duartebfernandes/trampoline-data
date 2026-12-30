@@ -14,7 +14,7 @@ resources:
               autoloader_volume_path: "${var.autoloader_volume_path}"
               competition_files_volume_path: "${var.competition_files_volume_path}"
               catalog: "${var.catalog}"
-              schema: "${var.schema}"
+              schema: "${var.bronze_schema}"
               run_id: "{{job.run_id}}"
 
           timeout_seconds: 3600
