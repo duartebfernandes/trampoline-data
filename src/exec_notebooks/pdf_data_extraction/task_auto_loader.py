@@ -21,8 +21,8 @@ dbutils.widgets.text("competition_files_volume_path", "")
 dbutils.widgets.text("catalog", "")
 dbutils.widgets.text("schema", "")
 
-files_path = dbutils.widgets.get("competition_files_volume_path")
 autoloader_path = dbutils.widgets.get("autoloader_volume_path")
+files_path = dbutils.widgets.get("competition_files_volume_path")
 checkpoint_path = f'{autoloader_path}/checkpoint'
 schema_path = f'{autoloader_path}/schema'
 
@@ -40,7 +40,7 @@ files_stream = (
     .option("cloudFiles.schemaLocation", schema_path)
     .option("cloudFiles.includeExistingFiles", "true")
     .option("pathGlobFilter", "*.pdf")
-    .load(autoloader_path)
+    .load(files_path)
     )
 
 # COMMAND ----------
