@@ -30,6 +30,7 @@ catalog = dbutils.widgets.get("catalog")
 schema = dbutils.widgets.get("bronze_schema")
 
 metadata_table = db_utils.table_name(catalog, schema, 'competition_file_metadata')
+print(metadata_table)
 # COMMAND ----------
 
 #AutoLoader stream definition: including existing file as true because of the first execution, only investigate the pdf files
