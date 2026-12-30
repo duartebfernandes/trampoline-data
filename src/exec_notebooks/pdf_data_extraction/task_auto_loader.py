@@ -19,7 +19,7 @@ db_utils = DatabricksDBUtils()
 dbutils.widgets.text("autoloader_volume_path", "")
 dbutils.widgets.text("competition_files_volume_path", "")
 dbutils.widgets.text("catalog", "")
-dbutils.widgets.text("bronze_schema", "")
+dbutils.widgets.text("schema", "")
 
 files_path = dbutils.widgets.get("competition_files_volume_path")
 autoloader_path = dbutils.widgets.get("autoloader_volume_path")
@@ -27,10 +27,9 @@ checkpoint_path = f'{autoloader_path}/checkpoint'
 schema_path = f'{autoloader_path}/schema'
 
 catalog = dbutils.widgets.get("catalog")
-schema = dbutils.widgets.get("bronze_schema")
+schema = dbutils.widgets.get("schema")
 
 metadata_table = db_utils.table_name(catalog, schema, 'competition_file_metadata')
-print(metadata_table)
 # COMMAND ----------
 
 #AutoLoader stream definition: including existing file as true because of the first execution, only investigate the pdf files
