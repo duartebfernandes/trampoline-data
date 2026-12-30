@@ -1,7 +1,16 @@
 # Databricks notebook source
-from src.utils.db_utils import DatabricksDBUtils
-
 from pyspark.sql.functions import current_timestamp, lit, regexp_extract, col
+from pathlib import Path
+import sys
+
+
+#Go from src/crawler to the project root
+project_root = Path.cwd().parents[1]
+
+#Add the project root to Python's import path
+sys.path.insert(0, str(project_root))
+
+from src.utils.db_utils import DatabricksDBUtils
 
 # COMMAND ----------
 db_utils = DatabricksDBUtils()
