@@ -1,7 +1,7 @@
 from typing import Any, Mapping, Optional, Sequence
 
 
-class DatabricksDB:
+class DatabricksDBUtils:
     """Manage Spark sessions and common Databricks table operations.
 
     Supply an existing Spark session when running in a Databricks job, or call
@@ -42,6 +42,9 @@ class DatabricksDB:
       if self.spark is not None:
         self.spark.stop()
         self.spark = None
+
+    def table_name(self, catalog: str, schema: str, table_name: str) -> str:
+       return f'{catalog}.{schema}.{table_name}'
 
     @staticmethod
     def execute_sql(self, statement: str) -> Any:
@@ -96,6 +99,7 @@ class DatabricksDB:
             options: Optional writer options such as schema evolution settings.
             overwrite_schema: Replace the target schema during overwrite mode.
         """
+
         if mode not in {"append", "overwrite", "error", "ignore", "errorifexists"}:
           raise ValueError("mode must be append, overwrite, error, or ignore.")
         

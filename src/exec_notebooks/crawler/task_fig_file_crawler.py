@@ -15,7 +15,7 @@ sys.path.insert(0, str(project_root))
 
 # COMMAND ----------
 from src.crawler.fig_crawler import FIGCrawler
-from src.utils.general_utils import save_dict_json
+from utils.file_utils import save_dict_json
 
 #Job parameters
 dbutils.widgets.text("fig_url", "")

@@ -23,6 +23,9 @@ variables:
 
   technical_dependencies_volume_path:
     description: "Unity Catalog Volume path to save dependencies files"
+  
+  autoloader_volume_path:
+    description: "Unity Catalog Volume path to save autoloader information"
 
   staging_root:
     description: "Temporary staging directory for crawler outputs"
@@ -40,7 +43,8 @@ targets:
 
     variables:
       catalog: trampoline_data_dev
-      competition_files_volume_path: "/Volumes/trampoline_data_dev/bronze_layer/competition_files"
+      competition_files_volume_path: "/Volumes/trampoline_data_dev/bronze_layer/competition_files/pdfs"
+      autoloader_volume_path: "/Volumes/trampoline_data_dev/bronze_layer/competition_files/_autoloader_state"
       technical_dependencies_volume_path: "/Volumes/trampoline_data_dev/bronze_layer/init_scripts"
       staging_root: "/Volumes/trampoline_data_dev/bronze_layer/competition_files/temp"
 
@@ -52,6 +56,7 @@ targets:
 
     variables:
       catalog: trampoline_data_prd
-      competition_files_volume_path: "/Volumes/trampoline_data_prd/bronze_layer/competition_files"
+      competition_files_volume_path: "/Volumes/trampoline_data_prd/bronze_layer/competition_files/pdfs"
+      autoloader_volume_path: "/Volumes/trampoline_data_prd/bronze_layer/competition_files/_autoloader_state"
       technical_dependencies_volume_path: "/Volumes/trampoline_data_prd/bronze_layer/init_scripts"
       staging_root: "/Volumes/trampoline_data_dev/bronze_layer/competition_files/temp"

@@ -1,0 +1,20 @@
+
+resources:
+  jobs:
+    pdf_data_extraction:
+      name: pdf_data_extraction
+
+      tasks:
+        #TASK 1: Autoloader and metadata saved in db
+        - task_key: extract_competition_data
+
+          notebook_task:
+            notebook_path: ../src/exec_notebooks/pdf_data_extraction/task_auto_loader.py
+            base_parameters:
+              autoloader_volume_path: "${var.autoloader_volume_path}"
+              competition_files_volume_path: "${var.competition_files_volume_path}"
+              catalog: "${var.catalog}"
+              schema: "${var.schema}"
+              run_id: "{{job.run_id}}"
+
+          timeout_seconds: 3600
