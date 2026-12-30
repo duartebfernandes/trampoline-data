@@ -4,8 +4,8 @@ from pathlib import Path
 import sys
 
 
-#Go from src/crawler to the project root
-project_root = Path.cwd().parents[1]
+#Go from src/exec_notebooks to the project root
+project_root = Path.cwd().parents[2]
 
 #Add the project root to Python's import path
 sys.path.insert(0, str(project_root))
